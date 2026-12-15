@@ -1,1 +1,155 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<title>THE LAST FLOWER</title>
+<style>
+:root{--ink:#09090b;--red:#8d2028;--paper:#eee9df;--muted:#aaa39a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:var(--ink);color:var(--paper);font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:20;background:#050506;display:grid;place-items:center;transition:opacity 1.2s ease,visibility 1.2s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center;padding:24px}
+.kicker{font:10px/1.8 Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#a99f96}
+.intro-title{font-size:clamp(42px,10vw,100px);font-weight:400;letter-spacing:.11em;margin:20px 0 12px}
+.intro-title span{color:#a42c35}
+.intro-sub{font:11px Arial,sans-serif;letter-spacing:.22em;color:#8d8780;text-transform:uppercase}
+#enter{margin-top:48px;border:1px solid #6c3438;background:transparent;color:#eee9df;padding:15px 27px;letter-spacing:.25em;text-transform:uppercase;font:10px Arial,sans-serif;cursor:pointer;transition:.3s}
+#enter:hover{background:#8d2028;border-color:#8d2028;letter-spacing:.34em}
+main{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 52% 74%,#4b2526 0%,#211719 25%,#101012 56%,#080809 100%)}
+.grain{position:absolute;inset:-50%;z-index:8;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");animation:grain .25s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.skyline{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35) 72%,#080809 100%);z-index:1}
+.sun{position:absolute;width:min(55vw,510px);aspect-ratio:1;border-radius:50%;left:50%;top:24%;transform:translate(-50%,-50%);background:radial-gradient(circle,#b36d5d 0%,#8d4543 35%,rgba(112,42,45,.25) 68%,transparent 72%);filter:blur(1px);opacity:.62}
+.horizon{position:absolute;left:-10%;right:-10%;height:27%;bottom:12%;background:linear-gradient(180deg,#211b1d,#0a0a0b 75%);clip-path:polygon(0 35%,12% 28%,22% 42%,34% 22%,47% 39%,58% 25%,72% 38%,84% 18%,100% 32%,100% 100%,0 100%);opacity:.8}
+.figure-wrap{position:absolute;z-index:3;bottom:7%;left:50%;transform:translateX(-50%);width:min(78vw,540px);height:min(74vh,700px);display:flex;justify-content:center;align-items:end;filter:drop-shadow(0 25px 35px rgba(0,0,0,.55));}
+.figure{height:100%;width:100%;position:relative}
+.body{position:absolute;bottom:-7%;left:50%;transform:translateX(-50%);width:57%;height:60%;background:linear-gradient(105deg,#111214 0%,#272427 45%,#101012 100%);clip-path:polygon(29% 0,70% 0,83% 16%,100% 100%,0 100%,17% 16%);border-top:1px solid #514344}
+.neck{position:absolute;z-index:3;bottom:54%;left:50%;width:12%;height:13%;transform:translateX(-50%);background:linear-gradient(90deg,#986c5e,#c08e79,#765047)}
+.hair-back{position:absolute;z-index:2;left:50%;bottom:49%;transform:translateX(-50%);width:35%;height:46%;background:linear-gradient(90deg,#171719,#29282a 50%,#101012);clip-path:polygon(24% 0,76% 0,100% 18%,91% 52%,100% 100%,76% 83%,68% 100%,52% 77%,39% 100%,27% 78%,8% 100%,14% 55%,0 27%)}
+.head{position:absolute;z-index:4;left:50%;bottom:57%;transform:translateX(-50%);width:24%;height:27%;border-radius:43% 43% 47% 47%;background:linear-gradient(100deg,#80584d,#c18b75 47%,#754d45);box-shadow:inset -12px -4px 0 rgba(40,20,20,.18)}
+.fringe{position:absolute;z-index:5;left:50%;bottom:76%;transform:translateX(-50%);width:28%;height:19%;background:#171719;clip-path:polygon(0 0,100% 0,90% 48%,74% 27%,65% 100%,49% 39%,33% 90%,23% 35%,7% 62%)}
+.eye{position:absolute;z-index:6;bottom:68.5%;width:3.2%;height:1.2%;background:#171315;border-radius:50%}
+.eye.left{left:44%}.eye.right{right:44%}
+.nose{position:absolute;z-index:6;left:50%;bottom:64%;width:1.4%;height:3%;background:rgba(55,30,27,.4);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.arm{position:absolute;z-index:5;bottom:31%;width:12%;height:34%;background:linear-gradient(90deg,#141416,#393336,#171719);border-radius:40%;transform-origin:top}
+.arm.left{left:25%;transform:rotate(22deg)}.arm.right{right:25%;transform:rotate(-26deg)}
+.hand{position:absolute;z-index:7;bottom:29%;left:60%;width:8%;height:7%;border-radius:45%;background:linear-gradient(90deg,#986d5e,#c08b77);transform:rotate(-20deg)}
+.flower-button{position:absolute;z-index:9;left:61%;bottom:35%;width:clamp(105px,20vw,165px);aspect-ratio:1;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 0 18px rgba(255,255,255,.12));transition:transform .5s,filter .5s}
+.flower-button:hover{transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 28px rgba(255,255,255,.4))}
+.flower-button svg{width:100%;height:100%;overflow:visible}
+.petal{fill:#f4f0e8;stroke:#c9c2b8;stroke-width:.7}
+.flower-center{fill:#c79a45;stroke:#e4c77b;stroke-width:2}
+.stem{position:absolute;z-index:4;left:68%;bottom:19%;height:19%;width:2px;background:linear-gradient(#71806a,#394b3c);transform:rotate(-9deg);transform-origin:top}
+.copy{position:absolute;z-index:10;left:clamp(22px,7vw,100px);top:12%;max-width:340px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#c28a7e}
+h1{font-size:clamp(38px,6.7vw,76px);font-weight:400;line-height:.94;letter-spacing:.04em;margin:22px 0}
+h1 em{font-weight:400;color:#d6cfc4}
+.rule{width:48px;height:1px;background:#9e5550;margin:24px 0}
+.description{max-width:250px;color:#c0b7ae;font-size:14px;line-height:1.8}
+.instruction{position:absolute;z-index:10;right:clamp(20px,6vw,80px);bottom:13%;font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#c7bcb1;writing-mode:vertical-rl}
+.footer{position:absolute;z-index:10;left:clamp(22px,7vw,100px);bottom:30px;font:9px Arial,sans-serif;letter-spacing:.25em;color:#827a74}
+.counter{position:absolute;z-index:10;right:clamp(22px,7vw,100px);bottom:30px;font:9px Arial,sans-serif;letter-spacing:.25em;color:#827a74}
+.petals{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.falling{position:absolute;top:-10%;width:9px;height:15px;background:#f2eee6;border-radius:90% 0 90% 0;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),115vh,0) rotate(620deg)}}
+#message{position:fixed;inset:0;z-index:15;background:rgba(5,5,6,.94);display:grid;place-items:center;text-align:center;padding:28px;opacity:0;visibility:hidden;transition:.8s}
+#message.show{opacity:1;visibility:visible}
+.message-inner{max-width:560px}
+.message-flower{font-size:32px;color:#eee9df}
+.message-inner h2{font-size:clamp(34px,7vw,66px);font-weight:400;letter-spacing:.12em;margin:25px 0}
+.message-inner p{font-size:15px;line-height:2;color:#c7bdb3}
+.close{margin-top:30px;border:1px solid #66504d;background:transparent;color:#eee9df;padding:12px 22px;font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;cursor:pointer}
+@media(max-width:650px){.copy{top:8%;left:24px}.copy h1{font-size:43px;margin:14px 0}.description{font-size:12px;max-width:210px}.figure-wrap{width:100vw;height:59vh;bottom:9%}.flower-button{left:63%;bottom:32%;width:115px}.stem{left:69%;bottom:18%;height:16%}.instruction{bottom:18%;right:16px}.sun{top:43%;width:75vw}.footer{bottom:18px}.counter{bottom:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-inner">
+    <div class="kicker">A quiet thing in a cruel world</div>
+    <div class="intro-title">THE LAST<br><span>FLOWER</span></div>
+    <div class="intro-sub">An Eren Yeager inspired experience</div>
+    <button id="enter">Step into the silence</button>
+  </div>
+</div>
+<main>
+  <div class="sun"></div><div class="horizon"></div><div class="skyline"></div>
+  <div class="copy">
+    <div class="eyebrow">After all the noise</div>
+    <h1>THE LAST<br><em>FLOWER.</em></h1>
+    <div class="rule"></div>
+    <div class="description">In a world that only remembers the destruction, let one fragile thing remain.</div>
+  </div>
+  <div class="figure-wrap" aria-label="Stylized long-haired anime figure holding a white flower">
+    <div class="figure">
+      <div class="hair-back"></div><div class="body"></div><div class="neck"></div>
+      <div class="head"></div><div class="fringe"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div>
+      <div class="arm left"></div><div class="arm right"></div><div class="hand"></div>
+      <div class="stem"></div>
+      <button class="flower-button" id="flower" aria-label="Touch the white gerbera">
+        <svg viewBox="0 0 200 200" role="img" aria-label="White gerbera">
+          <g transform="translate(100 100)">
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(22.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(45)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(67.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(90)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(112.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(135)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(157.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(180)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(202.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(225)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(247.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(270)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(292.5)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(315)"/>
+            <ellipse class="petal" cx="0" cy="-48" rx="13" ry="49" transform="rotate(337.5)"/>
+            <circle class="flower-center" r="22"/>
+            <circle cx="-7" cy="-6" r="2" fill="#f1d998"/><circle cx="7" cy="-5" r="2" fill="#f1d998"/><circle cx="0" cy="7" r="2" fill="#f1d998"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="instruction">Touch the flower</div>
+  <div class="footer">A SMALL TRIBUTE TO THE THINGS THAT SURVIVE</div>
+  <div class="counter">01 — 01</div>
+  <div class="petals" id="petals"></div>
+  <div class="grain"></div>
+</main>
+<div id="message">
+  <div class="message-inner">
+    <div class="message-flower">✳</div>
+    <h2>STILL, IT BLOOMS.</h2>
+    <p>Even after the world has taken almost everything,<br>something gentle can remain.</p>
+    <p style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a58e83">For the freedom to feel something</p>
+    <button class="close" id="close">Return to the silence</button>
+  </div>
+</div>
+<div class="grain" style="position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.035"></div>
+<script>
+const intro=document.getElementById('intro');
+document.getElementById('enter').addEventListener('click',()=>intro.classList.add('hide'));
+const message=document.getElementById('message');
+document.getElementById('flower').addEventListener('click',()=>message.classList.add('show'));
+document.getElementById('close').addEventListener('click',()=>message.classList.remove('show'));
+const layer=document.getElementById('petals');
+for(let i=0;i<24;i++){
+  const p=document.createElement('span');p.className='falling';
+  p.style.left=(Math.random()*100)+'%';
+  p.style.animationDuration=(9+Math.random()*15)+'s';
+  p.style.animationDelay=(-Math.random()*22)+'s';
+  p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+  p.style.opacity=(.18+Math.random()*.55).toString();
+  p.style.transform='rotate('+(Math.random()*180)+'deg)';
+  layer.appendChild(p);
+}
+</script>
+</body>
+</html>
